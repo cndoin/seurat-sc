@@ -49,7 +49,7 @@ python3 tools/sc_lint.py analysis.R --json
 - R 4.0+ and compatible Seurat packages only for optional R helpers and real analysis execution.
 - Windows, macOS, and Linux are supported for the Python tools.
 
-Run `python3 tools/selftest.py` to check fixtures, documented R examples, CLI smoke cases, and catalog integrity. `python3 tools/etl/rebuild.py` regenerates the API catalog from upstream source and downloads source unless `--no-fetch` is used with a prepared `.build/` cache.
+Run `python3 tools/selftest.py` to check fixtures, documented R examples, CLI smoke cases, and catalog integrity. The fixtures include whitespace around function calls and namespaces. Static scanning is not a full R parser and does not guarantee coverage of dynamic calls, runtime S3/S4 dispatch, or cross-line expressions; it does not validate scientific results. `python3 tools/etl/rebuild.py` regenerates the API catalog from upstream source and downloads source unless `--no-fetch` is used with a prepared `.build/` cache.
 
 The updated checks also validate package completeness. Run `python3 tools/negtest.py` to verify that broken copies are rejected, and `python3 tools/integration_test.py` to check CLI JSON and installation, including backups on `--force`. To check the optional R runner, add `--rscript Rscript` to the integration command. R runtime tests cover successful execution, warnings, errors, and valid JSON; they do not require Seurat. Consult `INSTALL.md` for platform-specific R setup.
 

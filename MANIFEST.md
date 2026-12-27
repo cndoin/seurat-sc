@@ -14,13 +14,13 @@
 | `.gitignore` | 286 | `00f10d38b15c` |
 | `CHANGELOG.md` | 9881 | `f30c4ae5fc0f` |
 | `CODE_OF_CONDUCT.md` | 1960 | `0cf9b697c75b` |
-| `CONTRIBUTING.md` | 6399 | `74b005c9889a` |
+| `CONTRIBUTING.md` | 6399 | `ee624ff35208` |
 | `INSTALL.md` | 5557 | `252c958845fc` |
 | `LICENSE` | 1085 | `cc5041472d20` |
 | `Makefile` | 2099 | `c4669bd37e4f` |
 | `NOTICE` | 2198 | `439903965c67` |
-| `README.en.md` | 4440 | `90d66dd54e18` |
-| `README.md` | 9767 | `d2430e55e81c` |
+| `README.en.md` | 4691 | `22db8364a8c4` |
+| `README.md` | 9987 | `9907f2a0f056` |
 | `REVIEW-2026-10-02.md` | 3431 | `f380c007a31f` |
 | `SECURITY.md` | 4575 | `ceebee8f6b76` |
 | `SKILL.md` | 19019 | `b2e767849150` |
@@ -43,6 +43,8 @@
 | `tests/fixtures/03_valid_advanced.R` | 3667 | `ca34a44fd752` |
 | `tests/fixtures/04_syntax_error.R` | 20 | `39abceafc8b3` |
 | `tests/fixtures/05_moransi_trap.R` | 253 | `10c5e8920e4d` |
+| `tests/fixtures/06_spaced_call_hallucinations.R` | 198 | `c6e0576d60a4` |
+| `tests/fixtures/07_spaced_call_valid.R` | 406 | `d33cf7f875a1` |
 | `tools/etl/build_api.py` | 12903 | `4019a88bd15d` |
 | `tools/etl/fetch_sources.py` | 6240 | `da1fd64eb073` |
 | `tools/etl/gen_docs.py` | 13481 | `5e0eebbbe343` |
@@ -51,9 +53,9 @@
 | `tools/negtest.py` | 7760 | `bfa0691b0363` |
 | `tools/pack.py` | 3950 | `dfeac037b475` |
 | `tools/sc_api.py` | 4070 | `918724e32695` |
-| `tools/sc_lint.py` | 19516 | `fc59e7c973b4` |
+| `tools/sc_lint.py` | 19845 | `9120e72dd739` |
 | `tools/sc_plan.py` | 13408 | `a29cf4ceadf3` |
-| `tools/selftest.py` | 12245 | `ba207b92d5e3` |
+| `tools/selftest.py` | 12795 | `f5f10aa0ae1b` |
 | `tools/whitelist.json` | 61023 | `99eae649ab7c` |
 
-**合计 51 个文件 / 432090 字节**
+**合计 53 个文件 / 434044 字节**
