@@ -138,25 +138,27 @@ def scan_calls(code):
         ch = code[i]
         if ch == "\n":
             cur_line += 1
+            # 换行可结束一条 R 表达式；不要把相邻行的标识符拼起来。
+            if cur:
+                flush_ident()
+                last_ns = None
             i += 1
             continue
 
-        # 标识符累积
-        if IDENT_START.match(ch) and (not cur or True):
-            if not cur:
-                j = i
-                while j < n and IDENT_BODY.match(code[j]):
-                    j += 1
-                cur = code[i:j]
-                i = j
-                continue
-            else:
-                j = i
-                while j < n and IDENT_BODY.match(code[j]):
-                    j += 1
-                cur += code[i:j]
-                i = j
-                continue
+        # R 允许函数名与 "("、包名与 "::" 之间有水平空白。
+        # 保留上一个标识符，不把空格切断的两个词拼成一个符号。
+        if ch in " \t\r\f\v":
+            i += 1
+            continue
+        if IDENT_START.match(ch):
+            j = i
+            while j < n and IDENT_BODY.match(code[j]):
+                j += 1
+            if cur:
+                last_ns = None
+            cur = code[i:j]
+            i = j
+            continue
 
         if ch == "(":
             name = flush_ident()
@@ -172,6 +174,7 @@ def scan_calls(code):
 
         if ch == "[" or ch == "{":
             flush_ident()
+            last_ns = None
             stack.append({"kind": "idx", "name": "", "line": cur_line,
                           "args": [], "pkg": None, "seg": i + 1})
             i += 1
@@ -183,12 +186,15 @@ def scan_calls(code):
                 if fr["kind"] == "call":
                     calls.append((fr["name"], fr["line"], fr["args"], fr["pkg"]))
             flush_ident()
+            last_ns = None
             i += 1
             continue
 
         if ch == "," and stack:
             fr = stack[-1]
             fr["seg"] = i + 1
+            flush_ident()
+            last_ns = None
             i += 1
             continue
 
@@ -208,6 +214,8 @@ def scan_calls(code):
                     vm = re.match(r"([A-Za-z._][A-Za-z0-9._]*)", code[j:])
                     val = vm.group(1) if vm else None
                     fr["args"].append([m.group(1), cur_line, val])
+            flush_ident()
+            last_ns = None
             i += 1
             continue
 
@@ -217,13 +225,15 @@ def scan_calls(code):
             continue
 
         if ch in "$@%":
-            # obj$field / obj@slot —— 后面的标识符不是函数调用
+            # obj$field / obj@slot
             flush_ident()
+            last_ns = None
             i += 1
             continue
 
         if not IDENT_BODY.match(ch):
             flush_ident()
+            last_ns = None
         i += 1
 
     # 未闭合的调用也收进来

@@ -91,7 +91,7 @@ python3 tools/sc_lint.py tests/fixtures/06_my_case.R --json
 | 文档里的数字 | 真值从哪来 |
 |---|---|
 | 406 个符号 / 390 带形参 / 23 带弃用标记 | `tools/whitelist.json`（`len(symbols)`、`len(deprecated_args)`） |
-| 5 个回归用例 | `tests/fixtures/*.R` 的个数 |
+| 7 个回归用例 | `tests/fixtures/*.R` 的个数 |
 | 自检 N/N 通过 | 跑一次 `python3 tools/selftest.py --json` 取 `total` |
 | `description` 字符数 | `SKILL.md` frontmatter 的 `description` |
 

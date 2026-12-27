@@ -53,7 +53,12 @@ EXPECT = {
     "03_valid_advanced.R":  (0, {}),                                     # 复杂流程 0 误报
     "04_syntax_error.R":    (1, {"syntax": 2}),
     "05_moransi_trap.R":    (1, {"unknown-arg": 1}),                     # RunMoransI(features=) 幻觉
+    "06_spaced_call_hallucinations.R": (1, {"unknown-function": 1, "unknown-arg": 2}),
+    "07_spaced_call_valid.R": (0, {}),
 }
+
+# 不仅检查无报错，还确认两个实际调用均进入白名单校验，防止扫描器静默漏检。
+EXPECT_CHECKED = {"06_spaced_call_hallucinations.R": 2, "07_spaced_call_valid.R": 2}
 
 BLOCK = re.compile(r"```r\n(.*?)```", re.S)
 
@@ -114,6 +119,9 @@ def check_fixtures(rep):
             continue
         if not want_codes and got:
             rep.add("fixture %s" % fn, False, "unexpected errors %s" % got)
+            continue
+        if fn in EXPECT_CHECKED and d.get("stats", {}).get("seurat_calls_checked") != EXPECT_CHECKED[fn]:
+            rep.add("fixture %s" % fn, False, "Seurat 调用校验数不符：%s" % d.get("stats"))
             continue
         rep.add("fixture %s" % fn, True)
 

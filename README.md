@@ -61,7 +61,7 @@ Windows 原生没有 make —— `Makefile` 顶部注释里给了逐条等价命
 `sc_lint.py` 的退出码：`0` = 无 error；`1` = 有 error；`2` = 用法错误。
 写进 CI 就是 `python3 tools/sc_lint.py script.R || exit 1`。
 
-实测精度：干净脚本 **0 误报**；植入 6 个幻觉的脚本 **6 个全中**。
+实测回归：原干净脚本 **0 误报**；原植入 6 个幻觉的脚本 **6 个全中**。新增用例覆盖调用名与括号、命名空间之间的水平空白。静态扫描并非 R 解析器，动态调用、运行时 S3/S4 派发与跨行表达式等不能保证覆盖，也不验证分析结果。
 
 ## 目录结构
 
@@ -103,7 +103,7 @@ seurat-sc/
 │       ├── fetch_sources.py  #   抓上游源码（不依赖 git 二进制）
 │       ├── build_api.py      #   解析 NAMESPACE + formals
 │       └── gen_docs.py       #   生成 references + whitelist.json
-└── tests/fixtures/*.R        # 5 个回归用例（含"作者踩过的坑"陷阱用例）
+└── tests/fixtures/*.R        # 7 个回归用例（含"作者踩过的坑"陷阱用例）
 ```
 
 ## 重建事实底座
